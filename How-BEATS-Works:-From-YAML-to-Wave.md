@@ -33,12 +33,12 @@ The nice thing about YAML is that it's easy for humans to read and write, and su
 The 200 or so lines in SongParser are dedicated to validating the parsed YAML file, and converting the raw hash into the `Song` and `Kit` domain objects.
 
 
-Normalization
+Song Normalization
 =============
 
-After the YAML file is parsed and converted into a `Song` and `Kit`, the `Song` object is normalized into a standard format. This is done to allow the audio engine to be simpler.
+After the YAML file is parsed and converted into a `Song` and `Kit`, the `Song` object is normalized to a standard format. This is done to allow the audio engine to be simpler.
 
-As far as the audio engine is concerned, there is only one type of song in the universe: one in which all patterns in the flow are played, and one in which all tracks are mixed together and written to a single Wave file. But if that's the case, then how do we deal with the `-p` option, which only writes a single pattern to the Wave file, or the `-s` option, which saves each track to a separate wave file? Answer: normalization.
+As far as the audio engine knows there is only one type of song in the universe: one in which all patterns in the flow are played, and one in which all tracks are mixed together and written to a single Wave file. But wait, if that's the case, then how do we deal with the `-p` option, which only writes a single pattern to the Wave file? Or the `-s` option, which saves each track to a separate wave file? You guessed it: normalization.
 
 For example, when the `-p` option is used, the `Song` returned from `SongParser` is modified so that the flow only contains a single performance of the specified pattern. All other patterns are removed from the flow, and in fact the song itself.
 
@@ -49,7 +49,7 @@ The benefit of doing this is that it allows the audio engine to be simpler and e
 In contrast, normalizing `Song` objects is general straightforward, easy to understand, and easy to test. For example, it straightforward to build a test that verfies hash A is converted into hash B. The net effect is that the complexity is moved out of the audio domain, and into the Ruby domain.
 
 
-Optimization
+Song Optimization
 ============
 
 After the `Song` object is normalized, the normalized `Song`(s) are further transformed into equivalent `Song` objects whose audio data can be generated more quickly by the sound engine.
@@ -71,7 +71,7 @@ The `SongOptimizer` class is used to perform optimization. It contains a single 
 Audio Generation
 ================
 
-Before reading this section, it might be helpful to read up on the [basics on digital audio](http://www.joelstrait.com/blog/2009/10/12/a_digital_audio_primer), if you aren't already familiar.
+_Before reading this section, it might be helpful to read up on the [basics on digital audio](http://www.joelstrait.com/blog/2009/10/12/a_digital_audio_primer), if you aren't already familiar._
 
 All right! We've now parsed our YAML file into `Song` and `Kit` domain objects, converted the `Song` into a canonical format, and optimized the shit out of it. Now we are ready to actually generate some audio data.
 
@@ -79,17 +79,17 @@ The two main classes involved in this are `AudioEngine` and `AudioUtils`. `Audio
 
 Audio generation begins at the track level. First, an array is created with enough samples for each step in the track at the specific tempo. Each sample is initialized to `0`. Then, the sample data is "painted" onto the array at the appropriate place.
 
-Generating the sample data for a pattern consists of generating the sample data for each of it's tracks, and then mixing them into a single sample array. This is done by summing the corresponding samples from each array together, and then dividing by a constant amount to prevent clipping.
+Generating the sample data for a pattern consists of generating the sample data for each of it's tracks, and then mixing them into a single sample array. This is done using `AudioUtils.composite()`, which sums the corresponding samples from each array together. Each sample in the resulting array is then divided by a constant amount to prevent clipping.
 
-Once each pattern is generated it can be written to disk. The `WaveFile` class handles the details of converting a list of FixNums into a form that can be appended to the output Wave file. Generating the Song consists of iterating through the flow, generating each pattern, and then writing it to disk.
+Once each pattern is generated it can be written to disk. The `WaveFile` class handles the details of converting a list of `FixNum`s into a form that can be appended to the output Wave file. Generating the Song consists of iterating through the flow, generating each pattern, and then writing it to disk.
 
-Overflow
+Handling Overflow
 ========
 
 One complication that arises is that the sound for a particular track (and therefore pattern) can extend past the last step. If this is not accounted for, then sounds will suddenly cut off once the pattern ends. This can especially be a problem after song optimization, since afterward the patterns in the song will not correspond to what the human entered. During playback sounds will cut off at seemingly random times.
 
 
-Caching
+Performance Improvements Through Caching
 =======
 
 Patterns are often played more than once in a song. After a pattern is generated the first time, it is cached so it doesn't have to be generated again.
