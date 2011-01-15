@@ -44,11 +44,11 @@ For example, when the `-p` option is used, the `Song` returned from `SongParser`
 
 <table>
 <tr>
-<th>Before Normalization</th>
-<th>After Normalization For `-p` Option</th>
+<th style="text-align: left;">Original Song</th>
+<th style="text-align: left;">After Normalization For <code>-p</code> Option</th>
 </tr>
 <tr>
-<td>
+<td vertical-align="top">
 <pre><code>Song:
   Flow:
     - Verse: x2
@@ -64,7 +64,7 @@ Chorus:
     - bass.wav:  X.............X.
     - snare.wav:  ....X.........X.</code></pre>
 </td>
-<td>
+<td vertical-align="top">
 <pre><code>Song:
   Flow:
     - Verse: x1
