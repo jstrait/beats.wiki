@@ -76,17 +76,17 @@ Verse:
 </tr>
 </table>
 
-When the `-s` option is used, the `Song` is split into multiple `Song`s that contain a single track. If the `Song` has a total of 5 tracks spread out over a few patterns, it will be split into 5 different `Song` objects that contain a single `Track`.
+When the `-s` option is used, the `Song` is split into multiple `Song`s that contain a single track. If the `Song` has a total of 5 tracks spread out over a few patterns, it will be split into 5 different `Song` objects that each contain a single `Track`.
 
 The benefit of doing this is that it allows the audio engine to be simpler and easier to test. The output of the audio engine is long arrays of integers. If a test fails, it can be hard to tell why one long list of integers doesn't match the expected long list of integers. It also makes the implementation of the audio engine simpler, which in turns makes optimization easier. Since the audio engine is where most of the complexity and run time is located, this is a win.
 
-In contrast, normalizing `Song` objects is general straightforward, easy to understand, and easy to test. For example, it straightforward to build a test that verfies hash A is converted into hash B. The net effect is that the complexity is moved out of the audio domain, and into the Ruby domain.
+In contrast, normalizing `Song` objects is general straightforward, easy to understand, and easy to test. For example, it's generally straightforward to build a test that verfies hash A is converted into hash B. The net effect is that the complexity is moved out of the audio domain, and into the Ruby domain.
 
 
 Song Optimization
 ============
 
-After the `Song` object is normalized, the normalized `Song`(s) are further transformed into equivalent `Song` objects whose audio data can be generated more quickly by the sound engine.
+After the `Song` object is normalized, the normalized `Song`(s) are further transformed into equivalent `Song` objects whose audio data can be generated more quickly by the audio engine.
 
 As of 1.2.0, optimization consists of two steps:
 
@@ -111,7 +111,7 @@ All right! We've now parsed our YAML file into `Song` and `Kit` domain objects, 
 
 The two main classes involved in this are `AudioEngine` and `AudioUtils`. `AudioEngine` is the main driver for generating audio data for each pattern, and writing it to disk. `AudioUtils`, as the name suggests, contains some general utility methods for working with audio data.
 
-Audio generation begins at the track level. First, an array is created with enough samples for each step in the track at the specific tempo. Each sample is initialized to `0`. Then, the sample data is "painted" onto the array at the appropriate place.
+Audio generation begins at the track level. First, an array is created with enough samples for each step in the track at the specified tempo. Each sample is initialized to `0`. Then, the sample data is "painted" onto the array at the appropriate place.
 
 Generating the sample data for a pattern consists of generating the sample data for each of it's tracks, and then mixing them into a single sample array. This is done using `AudioUtils.composite()`, which sums the corresponding samples from each array together. Each sample in the resulting array is then divided by a constant amount to prevent clipping.
 
@@ -120,7 +120,7 @@ Once each pattern is generated it can be written to disk. The `WaveFile` class h
 Handling Overflow
 ========
 
-One complication that arises is that the sound for a particular track (and therefore pattern) can extend past the last step. If this is not accounted for, then sounds will suddenly cut off once the pattern ends. This can especially be a problem after song optimization, since afterward the patterns in the song will not correspond to what the human entered. During playback sounds will cut off at seemingly random times.
+One complication that arises is that the last sound triggered in a track can extend past the track's end (and therefore also its parent pattern's end). If this is not accounted for, then sounds will suddenly cut off once the parent pattern ends. This can especially be a problem after song optimization, since afterward the patterns in the song will not correspond to what the human wrote. During playback sounds will cut off at seemingly random times.
 
 
 Performance Improvements Through Caching
