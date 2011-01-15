@@ -45,7 +45,7 @@ For example, when the `-p` option is used, the `Song` returned from `SongParser`
 <table>
 <tr>
 <th>Original Song</th>
-<th>After Normalization For <code>-p</code> Option</th>
+<th>After Normalization For <code>-p Verse</code> Option</th>
 </tr>
 <tr>
 <td>
