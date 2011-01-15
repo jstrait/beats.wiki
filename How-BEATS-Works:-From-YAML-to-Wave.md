@@ -22,9 +22,22 @@ Song Parsing
 
 The `SongParser` object parses a raw YAML song file and converts it into domain objects. It contains a single public method, `parse()`. The input is a raw YAML string, and the output is a `Song` object and a `Kit` object.
 
-A `Song` object is a container for `Pattern` objects (which are in turn containers for `Track` objects). It also has a reference to the song flow (i.e. the order that patterns should be played).  
+A `Song` object is a container for `Pattern` objects (which are in turn containers for `Track` objects). It also stores the song flow (i.e. the order that patterns should be played). The flow is internally represented as an array of symbols. For example, when this song is parsed:
 
-A `Kit` object provides access to the sample dat for each sound used in the song.
+    Song:
+      Flow:
+        - Verse:   x2
+        - Chorus:  x4
+        - Bridge:  x1
+        - Chorus:  x1
+
+    # Pattern definitions omitted...
+
+the resulting `Song` object will have this flow:
+
+    [:verse, :verse, :chorus, :chorus, :chorus, :chorus, :bridge, :chorus]
+
+A `Kit` object provides access to the raw sample data for each sound used in the song.
 
 The nice thing about YAML is that it's easy for humans to read and write, and support for parsing it is built into Ruby. For example, reading a YAML file from disk and converting it into a Ruby hash can be accomplished with one line of code:
 
