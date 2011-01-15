@@ -57,12 +57,12 @@ For example, when the `-p` option is used, the `Song` returned from `SongParser`
     - Chorus: x4
 
 Verse:
-    - bass.wav:   X...X...X...X...
-    - snare.wav:  ....X.......X...
+  - bass.wav:   X...X...X...X...
+  - snare.wav:  ....X.......X...
 
 Chorus:
-    - bass.wav:  X.............X.
-    - snare.wav:  ....X.........X.</code></pre>
+  - bass.wav:   X.............X.
+  - snare.wav:  ....X.........X.</code></pre>
 </td>
 <td>
 <pre><code>Song:
@@ -70,8 +70,8 @@ Chorus:
     - Verse: x1
 
 Verse:
-    - bass.wav:   X...X...X...X...
-    - snare.wav:  ....X.......X...</code></pre>
+  - bass.wav:   X...X...X...X...
+  - snare.wav:  ....X.......X...</code></pre>
 </td>
 </tr>
 </table>
