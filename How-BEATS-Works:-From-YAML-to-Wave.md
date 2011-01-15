@@ -14,7 +14,7 @@ Bootstrapping
 
 When you install BEATS, it adds `bin\beats` to your path. This is the entry point. It collects the command line arguments, and then calls `Beats.run()` (located in `lib/beats.rb`), which is the real driver of the program. When `Beats.run()` is returns, `bin/beats` displays an exit message, or alternately lists any errors that occured.
 
-`Beats.run()` shepards the transformation of the YAML file into a Wave file, by calling the appropriate code to parse the YAML file, normalize the song into a standard format, convert the song into an equivalent song which will be generated faster, generating the song's audio data, and saving it to disk. For more info on each of these steps, read on below.
+`Beats.run()` shepards the transformation of the YAML file into a Wave file, by calling the appropriate code to parse the YAML file, normalize the song into a standard format, convert the song into an equivalent song which will be generated faster, generate the song's audio data, and save it to disk. For more info on each of these steps, read on below.
 
 
 Song Parsing
