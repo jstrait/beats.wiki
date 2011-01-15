@@ -42,6 +42,40 @@ As far as the audio engine knows there is only one type of song in the universe:
 
 For example, when the `-p` option is used, the `Song` returned from `SongParser` is modified so that the flow only contains a single performance of the specified pattern. All other patterns are removed from the flow, and in fact the song itself.
 
+<table>
+<tr>
+<th>Before Normalization</th>
+<th>After Normalization For `-p` Option</th>
+</tr>
+<tr>
+<td>
+<pre><code>Song:
+  Flow:
+    - Verse: x2
+    - Chorus: x4
+    - Verse: x2
+    - Chorus: x4
+
+Verse:
+    - bass.wav:   X...X...X...X...
+    - snare.wav:  ....X.......X...
+
+Chorus:
+    - bass.wav:  X.............X.
+    - snare.wav:  ....X.........X.</code></pre>
+</td>
+<td>
+<pre><code>Song:
+  Flow:
+    - Verse: x1
+
+Verse:
+    - bass.wav:   X...X...X...X...
+    - snare.wav:  ....X.......X...</code></pre>
+</td>
+</tr>
+</table>
+
 When the `-s` option is used, the `Song` is split into multiple `Song`s that contain a single track. If the `Song` has a total of 5 tracks spread out over a few patterns, it will be split into 5 different `Song` objects that contain a single `Track`.
 
 The benefit of doing this is that it allows the audio engine to be simpler and easier to test. The output of the audio engine is long arrays of integers. If a test fails, it can be hard to tell why one long list of integers doesn't match the expected long list of integers. It also makes the implementation of the audio engine simpler, which in turns makes optimization easier. Since the audio engine is where most of the complexity and run time is located, this is a win.
