@@ -113,7 +113,7 @@ All right! We've now parsed our YAML file into `Song` and `Kit` domain objects, 
 
 The two main classes involved in this are `AudioEngine` and `AudioUtils`. `AudioEngine` is the main driver for generating audio data for each pattern, and writing it to disk. `AudioUtils`, as the name suggests, contains some general utility methods for working with audio data.
 
-Audio generation begins at the track level. First, an array is created with enough samples for each step in the track at the specified tempo. Each sample is initialized to `0`. Then, the sample data is "painted" onto the array at the appropriate place.
+Audio generation begins at the track level. First, an array is created with enough samples for each step in the track at the specified tempo. Each sample is initialized to `0`. Then, the sample data is "painted" onto the array at the appropriate place. The method that performs this is `AudioEngine.generate_track_sample_data()`.
 
 Generating the sample data for a pattern consists of generating the sample data for each of it's tracks, and then mixing them into a single sample array. This is done using `AudioUtils.composite()`, which sums the corresponding samples from each array together. Each sample in the resulting array is then divided by a constant amount to prevent clipping.
 
@@ -124,6 +124,9 @@ Handling Overflow
 
 One complication that arises is that the last sound triggered in a track can extend past the track's end (and therefore also its parent pattern's end). If this is not accounted for, then sounds will suddenly cut off once the parent pattern ends. This can especially be a problem after song optimization, since afterward the patterns in the song will not correspond to what the human wrote. During playback sounds will cut off at seemingly random times.
 
+To facilitate dealing with overflow, `AudioEngine.generate_track_sample_data()` actually returns two sample arrays: one containing the samples that occur during the normal track playback, and another containing samples that overflow into the next pattern.
+
+When pattern audio is generated, overflow needs to be accounted for at the beginning and end of the pattern. `AudioEngine.generate_pattern_sample_data()` requires a hash of the overflow from each track in the preceding pattern in the flow, so that it can be inserted at the beginning of each track in the current pattern. This prevents sounds from cutting off each time a pattern ends. The pattern must also return a hash of its outgoing overflow in addition to the composited primary sample data, so that the next pattern in the flow can use it.
 
 Performance Improvements Through Caching
 =======
