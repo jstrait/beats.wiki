@@ -71,7 +71,7 @@ The `SongOptimizer` class is used to perform optimization. It contains a single 
 Audio Generation
 ================
 
-Before reading this section, it might be helpful to read up on the [basics on digital audio](http://www.joelstrait.com/blog/10/.....), if you aren't already familiar.
+Before reading this section, it might be helpful to read up on the [basics on digital audio](http://www.joelstrait.com/blog/2009/10/12/a_digital_audio_primer), if you aren't already familiar.
 
 All right! We've now parsed our YAML file into `Song` and `Kit` domain objects, converted the `Song` into a canonical format, and optimized the shit out of it. Now we are ready to actually generate some audio data.
 
