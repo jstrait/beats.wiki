@@ -99,7 +99,7 @@ Performance tests show that (for example) generating audio for 4 patterns 4 step
 
 Replacing two patterns that have the same tracks with a single pattern allow for better caching by the audio engine. The audio engine will only ever generate the audio data for a pattern once, and will rely on a cached version each subsequent time it is played. If you have two patterns that are identical, the audio engine can end up generating audio data from scratch more often than is necessary.
 
-Humans are probably not too likely to define identical patterns in a song, However, breaking patterns into smaller pieces can often cause a `Song` to gain duplicated patterns, so these two optimizations actually work in concert.
+Humans are probably not too likely to define identical patterns in a song. However, breaking patterns into smaller pieces can often allow pattern consolidation to "detect" duplicated rhythms inside (or across) patterns. So, these two optimizations actually work in concert.
 
 The `SongOptimizer` class is used to perform optimization. It contains a single public method, `optimize()`, which takes a `Song` object and returns a `Song` object that is optimized.
 
