@@ -4,11 +4,9 @@ Every BEATS song starts out life as a YAML file, and if lucky, undergoes a metam
 The YAML File
 =============
 
-The YAML file is essentially sheet music for the song. At the lowest level, a song has **tracks**.
+The YAML file is essentially sheet music for the song. At the lowest level, a song has **tracks**. Each track consists of a rhythm played by a particular sound. An `X` means the sound should be triggered, a `.` represents a rest.
 
     bass:  X...X...X.X.X...
-
-Each track consists of a rhythm played by a particular sound. An `X` means the sound should be triggered, a `.` represents a rest.
 
 A **pattern** is a collection of one or more tracks which play at the same time.
 
@@ -68,7 +66,7 @@ Here's an example of what a full YAML song file looks like when you put everythi
 Bootstrapping
 =============
 
-When you install BEATS, it adds `bin\beats` to your path. This is the entry point. It collects the command line arguments, and then calls `Beats.run()` (located in `lib/beats.rb`), which is the real driver of the program. When `Beats.run()` is returns, `bin/beats` displays an exit message, or alternately lists any errors that occured.
+When you install BEATS, it adds `bin\beats` to your path. This is the entry point. It collects the command line arguments, and then calls `Beats.run()` (located in `lib/beats.rb`), which is the real driver of the program. When `Beats.run()` returns, `bin/beats` displays an exit message, or alternately lists any errors that occured.
 
 `Beats.run()` shepards the transformation of the YAML file into a Wave file, by calling the appropriate code to parse the YAML file, normalize the song into a standard format, convert the song into an equivalent song which will be generated faster, generate the song's audio data, and save it to disk. For more info on each of these steps, read on below.
 
@@ -87,8 +85,6 @@ A `Song` object is a container for `Pattern` objects (which are in turn containe
         - Bridge:  x1
         - Chorus:  x1
 
-    # Pattern definitions omitted...
-
 the resulting `Song` object will have this flow:
 
     [:verse, :verse, :chorus, :chorus, :chorus, :chorus, :bridge, :chorus]
@@ -99,7 +95,7 @@ The nice thing about YAML is that it's easy for humans to read and write, and su
 
     hash = YAML.load(File.read("my_yaml_file.txt"))
 
-The 200 or so lines in SongParser are dedicated to validating the parsed YAML file, and converting the raw hash into the `Song` and `Kit` domain objects.
+Despite this, `SongParser` is still 200 or so lines long. This code is responsible for validating the parsed YAML file, and converting the raw hash into the `Song` and `Kit` domain objects.
 
 
 Song Normalization
@@ -147,11 +143,9 @@ Verse:
 
 When the `-s` option is used, the `Song` is split into multiple `Song`s that contain a single track. If the `Song` has a total of 5 tracks spread out over a few patterns, it will be split into 5 different `Song` objects that each contain a single `Track`.
 
-The benefit of doing this is that it allows the audio engine to be simpler and easier to test. The output of the audio engine is long arrays of integers. If a test fails, it can be hard to tell why one long list of integers doesn't match the expected long list of integers. It also makes the implementation of the audio engine simpler, which in turn also makes optimization easier. Since the audio engine is where most of the complexity and run time is located, this is a win.
+The net benefit of song normalization is to move complexity out of the audio domain and into the Ruby domain, where it is easier to deal with. For example, the output of the audio engine is long arrays of integers. If a test fails, it can be hard to tell why one long list of integers doesn't match the expected long list of integers. Song normalization reduces the number of tests of this type that need to be written. Normalization also allows the audio engine to be optimized more easily, by making the implementation simpler. Since the audio engine is where almost all of the run time is located, this is a win.
 
 In contrast, normalizing `Song` objects is generally straightforward, easy to understand, and easy to test. For example, it's usually simple to build a test that verfies hash A is transformed into hash B.
-
-The net effect of song normalization is to move complexity out of the audio domain and into the Ruby domain, where it is easier to deal with.
 
 
 Song Optimization
@@ -180,22 +174,22 @@ _Before reading this section, it might be helpful to read up on the [basics on d
 
 All right! We've now parsed our YAML file into `Song` and `Kit` domain objects, converted the `Song` into a canonical format, and optimized the shit out of it. Now we are ready to actually generate some audio data.
 
-The two main classes involved in this are `AudioEngine` and `AudioUtils`. `AudioEngine` is the main driver for generating audio data for each pattern, and writing it to disk. `AudioUtils`, as the name suggests, contains some general utility methods for working with audio data.
+At a high level, generating the song consists of iterating through the flow, generating the sample data for each pattern, and then writing it to disk. The two main classes involved in this are `AudioEngine` and `AudioUtils`. `AudioEngine` is the main driver for generating audio data for each pattern, and writing it to disk. `AudioUtils`, as the name suggests, contains some general utility methods for working with audio data.
 
-Audio generation begins at the track level. First, an array is created with enough samples for each step in the track at the specified tempo. Each sample is initialized to `0`. Then, the sample data is "painted" onto the array at the appropriate place. The method that performs this is `AudioEngine.generate_track_sample_data()`.
+Audio generation begins at the track level. First, an array is created with enough samples for each step in the track at the specified tempo. Each sample is initialized to `0`. Then, the sample data for the track's sound is "painted" onto the array at the appropriate places. The method that does all this is `AudioEngine.generate_track_sample_data()`.
 
-Generating the sample data for a pattern consists of generating the sample data for each of it's tracks, and then mixing them into a single sample array. This is done using `AudioUtils.composite()`, which sums the corresponding samples from each array together. Each sample in the resulting array is then divided by a constant amount to prevent clipping.
+Generating the sample data for a pattern consists of generating the sample data for each of it's tracks, and then mixing them into a single sample array. This is done using `AudioUtils.composite()`, which sums the corresponding samples from each array together. Each sample in the resulting array is then divided by a certain amount to prevent clipping.
 
-Once each pattern is generated it can be written to disk. The `WaveFile` class handles the details of converting a list of `FixNum`s into a form that can be appended to the output Wave file. Generating the Song consists of iterating through the flow, generating each pattern, and then writing it to disk.
+Once each pattern is generated it can be written to disk. The `WaveFile` class handles the details of creating the output wave file and writing lists of `FixNum` samples to the file in the correct format.
 
 Handling Overflow
 ========
 
-One complication that arises is that the last sound triggered in a track can extend past the track's end (and therefore also its parent pattern's end). If this is not accounted for, then sounds will suddenly cut off once the parent pattern ends. This can especially be a problem after song optimization, since afterward the patterns in the song will not correspond to what the human wrote. During playback sounds will cut off at seemingly random times.
+One complication that arises is that the last sound triggered in a track can extend past the track's end (and therefore also its parent pattern's end). If this is not accounted for, then sounds will suddenly cut off once the track or the parent pattern ends. This can especially be a problem after song optimization, since the song will have more patterns. During playback sounds will continually cut off at seemingly random times.
 
 To facilitate dealing with overflow, `AudioEngine.generate_track_sample_data()` actually returns two sample arrays: one containing the samples that occur during the normal track playback, and another containing samples that overflow into the next pattern.
 
-When pattern audio is generated, overflow needs to be accounted for at the beginning and end of the pattern. `AudioEngine.generate_pattern_sample_data()` requires a hash of the overflow from each track in the preceding pattern in the flow, so that it can be inserted at the beginning of each track in the current pattern. This prevents sounds from cutting off each time a pattern ends. The pattern must also return a hash of its outgoing overflow in addition to the composited primary sample data, so that the next pattern in the flow can use it.
+When pattern audio is generated, overflow needs to be accounted for at the beginning and end of the pattern. `AudioEngine.generate_pattern_sample_data()` requires a hash of the overflow from each track in the preceding pattern in the flow, so that it can be inserted at the beginning of each track in the current pattern. This prevents sounds from cutting off each time a new pattern starts. The pattern must also return a hash of its outgoing overflow in addition to the composited primary sample data, so that the next pattern in the flow can use it.
 
 Performance Improvements Through Caching
 =======
