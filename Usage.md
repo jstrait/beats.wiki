@@ -18,23 +18,23 @@ Options
 <th>Example</th>
 </tr>
 <tr>
-<td>`-p PATTERN_NAME`, `--pattern PATTERN_NAME`</td>
+<td><code>-p PATTERN_NAME</code>, <code>--pattern PATTERN_NAME</code></td>
 <td>Writes audio for just the named pattern, instead of the normal song flow.</td>
-<td>`beats -p Verse my_song.txt my_song.wav`</td>
+<td><code>beats -p Verse my_song.txt my_song.wav</code></td>
 </tr>
 <tr>
-<td>`-s`, `--split`</td>
+<td><code>-s</code>, <code>--split</code></td>
 <td>Writes each track in the song to its own separate Wave file, instead of mixing all tracks down to a single file.</td>
-<td>`beats -s my_song.txt my_song.wav`</td>
+<td><code>beats -s my_song.txt my_song.wav</code></td>
 </tr>
 <tr>
-<td>`-v`</td>
+<td><code>-v</code></td>
 <td>Displays the BEATS version number and exits.</td>
-<td>`beats -v`</td>
+<td><code>beats -v</code></td>
 </tr>
 <tr>
-<td>`-h`</td>
+<td><code>-h</code></td>
 <td>Displays a list of possible options, and exits.</td>
-<td>`beats -h`</td>
+<td><code>beats -h</code></td>
 </tr>
 </table>
