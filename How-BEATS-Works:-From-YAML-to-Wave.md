@@ -43,12 +43,12 @@ Here's an example of what a full YAML song file looks like when you put everythi
         - Chorus:  x4
         - Verse:   x2
         - Chorus:  x4
-    Kit:
-      - bass:       sounds/808/01.wav
-      - snare:      sounds/samples/snare/snare_57.wav
-      - hh_closed:  "sounds/closed hihat.wav"
-      - agogo:      sounds/percussion/other/agogo_high.wav
-      - tom_high:   sounds/tom4.wav
+      Kit:
+        - bass:       sounds/808/01.wav
+        - snare:      sounds/samples/snare/snare_57.wav
+        - hh_closed:  "sounds/closed hihat.wav"
+        - agogo:      sounds/percussion/other/agogo_high.wav
+        - tom_high:   sounds/tom4.wav
     
     Verse:
       - bass:             X...X...X...X...
