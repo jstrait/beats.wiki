@@ -1,4 +1,4 @@
-Assuming you have Ruby installed (f you're on a Mac you do), you can install BEATS by running this:
+Assuming you have Ruby installed (if you're on a Mac you do), you can install BEATS by running this:
 
     sudo gem install beats
 
