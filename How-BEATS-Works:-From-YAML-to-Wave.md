@@ -143,7 +143,7 @@ Verse:
 
 When the `-s` option is used, the `Song` is split into multiple `Song`s that contain a single track. If the `Song` has a total of 5 tracks spread out over a few patterns, it will be split into 5 different `Song` objects that each contain a single `Track`.
 
-The net benefit of song normalization is to move complexity out of the audio domain and into the Ruby domain, where it is easier to deal with. For example, the output of the audio engine is long arrays of integers. If a test fails, it can be hard to tell why one long list of integers doesn't match the expected long list of integers. Song normalization reduces the number of tests of this type that need to be written. Normalization also allows the audio engine to be optimized more easily, by making the implementation simpler. Since the audio engine is where almost all of the run time is located, this is a win.
+The benefit of song normalization is to move complexity out of the audio domain and into the Ruby domain, where it is easier to deal with. For example, the output of the audio engine is long arrays of integers. If a test fails, it can be hard to tell why one long list of integers doesn't match the expected long list of integers. Song normalization reduces the number of tests of this type that need to be written. Normalization also allows the audio engine to be optimized more easily, by making the implementation simpler. Since the audio engine is where almost all of the run time is located, this is a win.
 
 In contrast, normalizing `Song` objects is generally straightforward, easy to understand, and easy to test. For example, it's usually simple to build a test that verfies hash A is transformed into hash B.
 
@@ -174,18 +174,18 @@ _Before reading this section, it might be helpful to read up on the [basics on d
 
 All right! We've now parsed our YAML file into `Song` and `Kit` domain objects, converted the `Song` into a canonical format, and optimized the shit out of it. Now we are ready to actually generate some audio data.
 
-At a high level, generating the song consists of iterating through the flow, generating the sample data for each pattern, and then writing it to disk. The two main classes involved in this are `AudioEngine` and `AudioUtils`. `AudioEngine` is the main driver for generating audio data for each pattern, and writing it to disk. `AudioUtils`, as the name suggests, contains some general utility methods for working with audio data.
+At a high level, generating the song consists of iterating through the flow, generating the sample data for each pattern (or pulling it from cache), and then writing it to disk. The two main classes involved in this are `AudioEngine` and `AudioUtils`. `AudioEngine` is the main driver for generating audio data for each pattern, and writing it to disk. `AudioUtils`, as the name suggests, contains some general utility methods for working with audio data.
 
 Audio generation begins at the track level. First, an array is created with enough samples for each step in the track at the specified tempo. Each sample is initialized to `0`. Then, the sample data for the track's sound is "painted" onto the array at the appropriate places. The method that does all this is `AudioEngine.generate_track_sample_data()`.
 
 Generating the sample data for a pattern consists of generating the sample data for each of it's tracks, and then mixing them into a single sample array. This is done using `AudioUtils.composite()`, which sums the corresponding samples from each array together. Each sample in the resulting array is then divided by a certain amount to prevent clipping.
 
-Once each pattern is generated it can be written to disk. The `WaveFile` class handles the details of creating the output wave file and writing lists of `FixNum` samples to the file in the correct format.
+Once each pattern is generated it can be written to disk. The `BeatsWaveFile` and `WaveFile` classes handle the details of creating the output wave file and writing lists of `FixNum` samples to the file in the correct format.
 
 Handling Overflow
 ========
 
-One complication that arises is that the last sound triggered in a track can extend past the track's end (and therefore also its parent pattern's end). If this is not accounted for, then sounds will suddenly cut off once the track or the parent pattern ends. This can especially be a problem after song optimization, since the song will have more patterns. During playback sounds will continually cut off at seemingly random times.
+One complication that arises is that the last sound triggered in a track can extend past the track's end (and therefore also its parent pattern's end). If this is not accounted for, then sounds will suddenly cut off once the track or the parent pattern ends. This can especially be a problem after song optimization, since this introduces additional sub-patterns. During playback sounds will continually cut off at seemingly random times.
 
 To facilitate dealing with overflow, `AudioEngine.generate_track_sample_data()` actually returns two sample arrays: one containing the samples that occur during the normal track playback, and another containing samples that overflow into the next pattern.
 
@@ -195,3 +195,9 @@ Performance Improvements Through Caching
 =======
 
 Patterns are often played more than once in a song. After a pattern is generated the first time, it is cached so it doesn't have to be generated again.
+
+There are actually two levels of pattern caching. The first level caches the result of compositing a pattern's track together. The second level caches the results of composited sample data converted into native Wave file format.
+
+The reason for these two different caches has to do with overflow. The problem is that when caching composited sample data you have to store it in a format that will allow arbitrary incoming overflow to be applied at the beginning. Once sample data is converted into Wave file format, you can't do this. Cached wave file data is actually tied to specific incoming overflow. So if a pattern is occurs in a song 5 times with different incoming overflow each time, there will be a single copy in the 1st cache, and 5 copies in the wave 2nd cache.
+
+Track sample data is not cached, since performance tests show this only gives a very small performance improvement. Generating an individual track is relatively fast; it is compositing tracks together which is slow. This makes sense because painting sample data onto an array can be done with a single Ruby statement (and thus the bulk of the work and iteration is done at the C level), whereas compositing sample data must be done at the Ruby level one sample at a time.
