@@ -8,3 +8,4 @@ Welcome to the BEATS wiki-wiki-wiki (imagine that sounding like a record scratch
 
 ### Technical Documentation
 * [How BEATS Works: From YAML to Wave](https://github.com/jstrait/beats/wiki/How-BEATS-Works:-From-YAML-to-Wave)
+* [Running the Tests](https://github.com/jstrait/beats/wiki/Running-the-Tests)
