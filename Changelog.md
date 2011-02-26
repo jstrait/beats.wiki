@@ -1,3 +1,5 @@
+A history of BEATS:
+
 Version 1.2.1
 =============
 * Coming soon!
