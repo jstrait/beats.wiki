@@ -1,5 +1,3 @@
-Let's make some beats.
-
 First, [install BEATS](https://github.com/jstrait/beats/wiki/Installation).
 
 Next, we'll need some sound files we can use for drum sounds. For this tutorial, download the Casio SA-20 drumkit from the BEATS website: [[http://beatsdrummachine.com/casio_sa20_drum_sounds.zip]]. Unzip the files into a new folder.
