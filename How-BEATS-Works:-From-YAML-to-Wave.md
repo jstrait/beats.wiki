@@ -91,16 +91,16 @@ Song Optimization
 
 After the `Song` object is normalized, the normalized `Song`(s) are further transformed into equivalent `Song` objects whose audio data can be generated more quickly by the audio engine.
 
-As of 1.2.0, optimization consists of two steps:
+As of 1.2.1, optimization consists of two steps:
 
 * Breaking patterns into smaller pieces
 * Replacing two different patterns that are equivalent with a single canonical pattern.
 
-Performance tests show that (for example) generating audio for 4 patterns 4 steps long is faster that generating a single 16-step pattern. I believe the reason for this is that shorter patterns require shorter arrays, and Ruby is more performant with smaller arrays.
+Performance tests show that (for example) generating audio for 4 patterns 4 steps long is faster that generating a single 16-step pattern. Generally, dealing with shorter arrays of sample data appears to be faster than really long arrays.
 
 Replacing two patterns that have the same tracks with a single pattern allow for better caching by the audio engine. The audio engine will only ever generate the audio data for a pattern once, and will rely on a cached version each subsequent time it is played. If you have two patterns that are identical, the audio engine can end up generating audio data from scratch more often than is necessary.
 
-Humans are probably not too likely to define identical patterns in a song. However, breaking patterns into smaller pieces can often allow pattern consolidation to "detect" duplicated rhythms inside (or across) patterns. So, these two optimizations actually work in concert.
+Humans are probably not too likely to define identical patterns in a song. However, breaking patterns into smaller pieces can often allow pattern consolidation to "detect" duplicated rhythms inside (or across) patterns. So, these two optimizations actually work in concert. The nice thing about this is that caching algorithm is really dumb and simple to implement, but is effective.
 
 The `SongOptimizer` class is used to perform optimization. It contains a single public method, `optimize()`, which takes a `Song` object and returns a `Song` object that is optimized.
 
