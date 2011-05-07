@@ -81,7 +81,7 @@ Verse:
 
 When the `-s` option is used, the `Song` is split into multiple `Song`s that contain a single track. If the `Song` has a total of 5 tracks spread out over a few patterns, it will be split into 5 different `Song` objects that each contain a single `Track`.
 
-The benefit of song normalization is to move complexity out of the audio domain and into the Ruby domain, where it is easier to deal with. For example,the output of the audio engine is arrays of integers thousands or even millions of elements long. If a test fails, it can be hard to tell why one long list of integers doesn't match the expected long list of integers. Song normalization reduces the number of tests of this type that need to be written. Normalization also allows the audio engine to be optimized more easily, by making the implementation simpler. Since the audio engine is where almost all of the run time is located, this is a win.
+The benefit of song normalization is to move complexity out of the audio domain and into the Ruby domain, where it is easier to deal with. For example, the output of the audio engine is arrays of integers thousands or even millions of elements long. If a test fails, it can be hard to tell why one long list of integers doesn't match the expected long list of integers. Song normalization reduces the number of tests of this type that need to be written. Normalization also allows the audio engine to be optimized more easily, by making the implementation simpler. Since the audio engine is where almost all of the run time is located, this is a win.
 
 In contrast, normalizing `Song` objects is generally straightforward, easy to understand, and easy to test. For example, it's usually simple to build a test that verfies hash A is transformed into hash B.
 
