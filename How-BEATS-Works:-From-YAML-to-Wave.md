@@ -41,7 +41,7 @@ Song Normalization
 
 After the YAML file is parsed and converted into a `Song` and `Kit`, the `Song` object is normalized to a standard format. This is done to allow the audio engine to be simpler.
 
-As far as the audio engine knows there is only one type of song in the universe: one in which all patterns in the flow are played, and one in which all tracks are mixed together and written to a single Wave file. But wait, if that's the case, then how do we deal with the `-p` option, which only writes a single pattern to the Wave file? Or the `-s` option, which saves each track to a separate wave file? You guessed it: normalization.
+As far as the audio engine knows there is only one type of song in the universe: one in which all patterns in the flow are played, and one in which all tracks are mixed together and written to a single Wave file. If that's the case though, then how do we deal with the `-p` option, which only writes a single pattern to the Wave file? Or the `-s` option, which saves each track to a separate wave file? You guessed it: normalization.
 
 For example, when the `-p` option is used, the `Song` returned from `SongParser` is modified so that the flow only contains a single performance of the specified pattern. All other patterns are removed from the flow, and in fact the song itself.
 
