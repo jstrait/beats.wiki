@@ -1,5 +1,11 @@
 A history of BEATS:
 
+Version 1.2.2
+=============
+* Bug fix: Compatibility issues with Windows
+* Bug fix: Return the correct status code when BEATS terminates, to improve scriptability.
+
+
 Version 1.2.1
 =============
 * You can use the `|` character to represent bar lines in a track rhythm. This is optional, but often makes longer rhythms easier to read.
