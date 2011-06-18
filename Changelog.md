@@ -2,7 +2,7 @@ A history of BEATS:
 
 Version 1.2.2
 =============
-* Bug fix: Compatibility issues with Windows
+* Bug fix: Compatibility issues with Windows. Thanks to Luis Lavena for mentioning the problem and how to fix it.
 * Bug fix: Return the correct status code when BEATS terminates, to improve scriptability.
 
 
