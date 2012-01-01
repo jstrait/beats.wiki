@@ -28,6 +28,11 @@ Options
 <td><code>beats -s my_song.txt my_song.wav</code></td>
 </tr>
 <tr>
+<td><code>--path BASE_PATH</code></td>
+<td>Look for song files with relative paths relative to BASE_PATH, instead of relative to the song file's path.</td>
+<td><code>beats --path ~/drum_sounds example_song.txt</code></td>
+</tr>
+<tr>
 <td><code>-v</code></td>
 <td>Displays the BEATS version number and exits.</td>
 <td><code>beats -v</code></td>
