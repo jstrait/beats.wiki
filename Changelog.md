@@ -1,5 +1,12 @@
 A history of BEATS:
 
+
+Version 1.2.3
+=============
+*Bug fix: You can now use `~` in sound file paths, and it will correctly expand to your home folder. (At least on UNIX OSes, I'm not sure if that works on Windows).
+*The new `--path` option allows setting the base path from which relative sound file paths are searched for.
+
+
 Version 1.2.2
 =============
 * Bug fix: Compatibility issues with Windows. Thanks to Luis Lavena for mentioning the problem and how to fix it.
