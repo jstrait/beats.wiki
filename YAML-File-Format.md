@@ -1,4 +1,4 @@
-The YAML file is essentially sheet music for the song. At the lowest level, a song has **tracks**. Each track consists of a rhythm played by a particular sound. An `X` means the sound should be triggered, a `.` represents a rest. Barlines, i.e. `|`, are optional, but can be used to make a rhythm easier to read. They are ignored by BEATS.
+The YAML file is essentially sheet music for the song. At the lowest level, a song has **tracks**. Each track consists of a rhythm played by a particular sound. An `X` means the sound should be triggered, a `.` represents a rest. Barlines, i.e. `|`, are optional, but can be used to make a rhythm easier to read. They are ignored by Beats.
 
     bass:  |X...X...|X.X.X...|
 
@@ -18,7 +18,7 @@ Finally, a **song** consists of one or more patterns playing in sequence. The or
       - Verse:   x2
       - Chorus:  x4
 
-You can specify the sound file that should be used to play each track directly in the track name. BEATS can use 8 and 16-bit wave files as sounds. Alternately, you can add a **kit** to the song, which lets you give friendlier labels to sound file paths. You can then use these labels in track names.
+You can specify the sound file that should be used to play each track directly in the track name. Beats can use 8 and 16-bit wave files as sounds. Alternately, you can add a **kit** to the song, which lets you give friendlier labels to sound file paths. You can then use these labels in track names.
 
     Kit:
       - bass:       sounds/808/01.wav
