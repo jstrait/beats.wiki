@@ -1,8 +1,8 @@
-Once BEATS is installed, run it from the command line:
+Once Beats is installed, run it from the command line:
 
     beats [options] INPUT_YAML_FILE [OUTPUT_WAVE_FILE]
 
-If you don't specify an output Wave file, it will default to the input file name but with a `.wav` extension. For example, running BEATS like this:
+If you don't specify an output Wave file, it will default to the input file name but with a `.wav` extension. For example, running Beats like this:
 
     beats my_song.txt
 
@@ -34,7 +34,7 @@ Options
 </tr>
 <tr>
 <td><code>-v</code></td>
-<td>Displays the BEATS version number and exits.</td>
+<td>Displays the Beats version number and exits.</td>
 <td><code>beats -v</code></td>
 </tr>
 <tr>
