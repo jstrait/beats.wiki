@@ -25,7 +25,7 @@ There should now be a file called `song.wav` in the current directory. Play it i
 
 ## Changing the Tempo
 
-By default, beats will play at 120 beats per minute. You can also specify your own tempo in the song header. This will play faster:
+By default, your song will play at 120 beats per minute. You can also specify your own tempo in the song header. This will play faster:
 
     Song:
       Tempo: 200
