@@ -1,6 +1,6 @@
-First, [install BEATS](https://github.com/jstrait/beats/wiki/Installation).
+First, [install Beats](https://github.com/jstrait/beats/wiki/Installation).
 
-Next, we'll need some sound files we can use for drum sounds. For this tutorial, download the Casio SA-20 drumkit from the BEATS website: [[http://beatsdrummachine.com/casio_sa20_drum_sounds.zip]]. Unzip the files into a new folder.
+Next, we'll need some sound files we can use for drum sounds. For this tutorial, download the Casio SA-20 drumkit from the Beats website: [[http://beatsdrummachine.com/casio_sa20_drum_sounds.zip]]. Unzip the files into a new folder.
 
 ## The Most Basic Thing That Works
 
@@ -17,7 +17,7 @@ This is about the most minimal song you can create. To turn it into a Wave file,
 
     beats song.txt song.wav
 
-If BEATS ran successfully, it should print something like the following:
+If Beats ran successfully, it should print something like the following:
 
     0:02 of audio written in 0.052459 seconds.
 
