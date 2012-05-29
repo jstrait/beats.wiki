@@ -7,6 +7,6 @@ Welcome to the Beats wiki-wiki-wiki (imagine that sounding like a record scratch
 * [YAML File Format](https://github.com/jstrait/beats/wiki/YAML-File-Format)
 
 ### Technical Documentation
-* [How Beats Works: From YAML to Wave](https://github.com/jstrait/beats/wiki/How-BEATS-Works:-From-YAML-to-Wave)
+* [How Beats Works: From YAML to Wave](https://github.com/jstrait/beats/wiki/How-Beats-Works:-From-YAML-to-Wave)
 * [Running the Tests](https://github.com/jstrait/beats/wiki/Running-the-Tests)
 * [Changelog](https://github.com/jstrait/beats/wiki/Changelog)
