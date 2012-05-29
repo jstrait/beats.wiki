@@ -1,10 +1,10 @@
-Every BEATS song starts out life as a YAML file, and if lucky, undergoes a metamorphosis into a beautiful Wave file. Lets look at what happens during this process.
+Every Beats song starts out life as a YAML file, and if lucky, undergoes a metamorphosis into a beautiful Wave file. Lets look at what happens during this process.
 
 
 Bootstrapping
 =============
 
-When you install BEATS, it adds `bin\beats` to your path. This is the entry point. It collects the command line arguments, and then calls `Beats.run()` (located in `lib/beats.rb`), which is the real driver of the program. When `Beats.run()` returns, `bin/beats` displays an exit message, or alternately lists any errors that occured.
+When you install Beats, it adds `bin\beats` to your path. This is the entry point. It collects the command line arguments, and then calls `Beats.run()` (located in `lib/beats.rb`), which is the real driver of the program. When `Beats.run()` returns, `bin/beats` displays an exit message, or alternately lists any errors that occured.
 
 `Beats.run()` shepards the transformation of the YAML file into a Wave file, by calling the appropriate code to parse the YAML file, normalize the song into a standard format, convert the song into an equivalent song which will be generated faster, generate the song's audio data, and save it to disk. For more info on each of these steps, read on below.
 
