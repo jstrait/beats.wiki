@@ -1,6 +1,12 @@
 A history of Beats:
 
 
+Version 1.2.4
+=============
+* Now fully supports MRI 1.9.3
+* Now supports 32-bit PCM Wave files, due to upgrading to WaveFile 0.4.0. Previously, only 8-bit and 16-bit PCM files were supported.
+
+
 Version 1.2.3
 =============
 * Bug fix: You can now use `~` in sound file paths, and it will correctly expand to your home folder. (At least on UNIX OSes, I'm not sure if that works on Windows).
