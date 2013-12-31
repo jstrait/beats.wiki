@@ -1,6 +1,14 @@
 A history of Beats:
 
 
+Version 1.2.5
+=============
+* Tracks that start with a `|` no longer cause an error in Ruby 2.0.0 and 2.1.0.
+* Additional Wave file formats can now be used as samples, due to upgrading to WaveFile 0.6.0 behind the scenes:
+  * 24-bit PCM
+  * 32-bit IEEE Float
+  * 64-bit IEEE Float
+
 Version 1.2.4
 =============
 * Now fully supports MRI 1.9.3
