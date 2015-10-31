@@ -1,5 +1,11 @@
 A history of Beats:
 
+Version 1.3.0
+=============
+* Songs can be swung (either by 8th note or 16th note), using the new Swing declaration in the song header.
+* Support for fractional tempos, such as 100.5
+* Bug fix: When you run the beats command with no arguments, it now displays the help screen, rather than an error message.
+
 
 Version 1.2.5
 =============
