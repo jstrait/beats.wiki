@@ -1,11 +1,1 @@
-Assuming you have Ruby installed (if you're on a Mac you do), you can install Beats by running this:
-
-    sudo gem install beats
-
-This will download the `beats` gem from [rubygems.org](http://rubygems.org/gems/beats) and add a `beats` command to your path.
-
-The current version of Beats is 1.3.0. If you have an older version, you can update with this:
-
-    sudo gem update beats
-
-Not sure what version you have? Run `beats -v`.
+Moved to http://beatsdrummachine.com/download/
