@@ -1,6 +1,6 @@
-The YAML file is essentially sheet music for the song. At the lowest level, a song has **tracks**. Each track consists of a rhythm played by a particular sound. An `X` means the sound should be triggered, a `.` represents a rest. Barlines, i.e. `|`, are optional, but can be used to make a rhythm easier to read. They are ignored by Beats.
+The YAML file is essentially sheet music for the song. At the lowest level, a song has **tracks**. Each track consists of a rhythm played by a particular sound. An `X` means the sound should be triggered, a `.` represents a rest. Barlines, i.e. `|`, are optional, but can be used to make a rhythm easier to read. A rhythm can't start with a barline (for YAML reasons). They are ignored by Beats.
 
-    bass:  |X...X...|X.X.X...|
+    bass:  X...X...|X.X.X...|
 
 A **pattern** is a collection of one or more tracks which play at the same time.
 
